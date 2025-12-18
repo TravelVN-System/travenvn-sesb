@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+    <fontFamily name="Times New Roman">
+            <normal>fonts/times.ttf</normal>
+            <bold>fonts/SVN-Times New Roman Bold.ttf</bold>
+            <italic>fonts/times.ttf</italic>
+            <boldItalic>fonts/times-bi.ttf</boldItalic>
+            <pdfEncoding>Identity-H</pdfEncoding>
+            <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+</fontFamilies>

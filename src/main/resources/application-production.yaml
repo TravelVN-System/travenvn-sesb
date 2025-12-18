@@ -1,0 +1,34 @@
+jwt:
+  valid-duration: 7200 #in seconds
+  #7200
+  refreshable-duration: 72000 #in seconds
+
+spring:
+  kafka:
+    bootstrap-servers: ${BOOTSTRAP_SERVERS}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#    properties:
+#      ssl.endpoint.identification.algorithm: ""
+#      security:
+#        protocol: SASL_SSL
+#      sasl:
+#        mechanism: PLAIN
+#        jaas:
+#          config: ${JAAS_CONFIG}
+#    ssl:
+#      trust-store-location: ${TRUST_STORE_LOCATION}
+#      trust-store-password: ${TRUST_STORE_PWD}
+#      key-store-location: ${KEY_STORE_LOCATION}
+#      key-store-password: ${KEY_STORE_PWD}
+#  data:
+#    redis:
+#      host: ${REDIS_HOST:redis}
+#      port: ${REDIS_PORT:6379}
+#      password: ${REDIS_PWD:defaulupt}
+#      database: 0
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000

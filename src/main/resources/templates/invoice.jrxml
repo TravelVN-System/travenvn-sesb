@@ -1,0 +1,396 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Invoice" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+    <property name="net.sf.jasperreports.locale" value="vi_VN"/>
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+    <style name="Title" forecolor="#000000" fontName="Times New Roman" fontSize="18.0" bold="true" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="Normal" mode="Transparent" fontName="Times New Roman" fontSize="11.0" bold="false" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="Small" mode="Transparent" fontName="Times New Roman" fontSize="10.0" bold="false" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18.0" bold="false" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14.0" bold="true" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="Detail" mode="Transparent" fontName="Times New Roman" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+    <style name="Row" mode="Transparent" fontName="Times New Roman" pdfEncoding="Identity-H" pdfEmbedded="true">
+        <conditionalStyle mode="Opaque" backcolor="#EEEFF0">
+            <conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+        </conditionalStyle>
+    </style>
+    <style name="Table">
+        <box>
+            <pen lineWidth="1.0" lineColor="#000000"/>
+            <topPen lineWidth="1.0" lineColor="#000000"/>
+            <leftPen lineWidth="1.0" lineColor="#000000"/>
+            <bottomPen lineWidth="1.0" lineColor="#000000"/>
+            <rightPen lineWidth="1.0" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_TH" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_CH" mode="Opaque" backcolor="#CACED0">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+        <conditionalStyle backcolor="#D8D8D8">
+            <conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+        </conditionalStyle>
+    </style>
+    <style name="Table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <dataset name="tableDataset" uuid="f13e6d36-5148-4ecc-bbe3-3035def80980">
+        <query language="sql"><![CDATA[]]></query>
+    </dataset>
+    <dataset name="billDetail" uuid="b1773ee7-230b-43bc-b027-ceec063551cb">
+        <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+        <query language="sql"><![CDATA[]]></query>
+        <field name="serviceType" class="java.lang.String"/>
+        <field name="unit" class="java.lang.String"/>
+        <field name="quant" class="java.lang.Short"/>
+        <field name="price" class="java.math.BigDecimal"/>
+        <variable name="totalMoney" calculation="Sum" class="java.math.BigDecimal">
+            <expression><![CDATA[$F{price}.multiply(new BigDecimal( $F{quant}))]]></expression>
+        </variable>
+    </dataset>
+    <parameter name="NgayThangNamVN" class="java.lang.String">
+        <defaultValueExpression><![CDATA[
+	    "Ngày " + new java.text.SimpleDateFormat("dd").format(new java.util.Date())
+	    + " tháng " + new java.text.SimpleDateFormat("MM").format(new java.util.Date())
+	    + " năm " + new java.text.SimpleDateFormat("yyyy").format(new java.util.Date())
+	  ]]></defaultValueExpression>
+    </parameter>
+    <parameter name="fullName" class="java.lang.String"/>
+    <parameter name="bookingId" class="java.lang.String"/>
+    <parameter name="cPhone" class="java.lang.String"/>
+    <parameter name="cEmail" class="java.lang.String"/>
+    <parameter name="cAddress" class="java.lang.String"/>
+    <parameter name="billData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+    <parameter name="billReport" class="net.sf.jasperreports.engine.JasperReport"/>
+    <parameter name="billParameter" class="java.util.Map"/>
+    <parameter name="vat" class="java.math.BigDecimal"/>
+    <parameter name="vatMoney" class="java.math.BigDecimal"/>
+    <parameter name="finalTotalMoney" class="java.math.BigDecimal"/>
+    <parameter name="stringMoney" class="java.lang.String"/>
+    <parameter name="logoPath" class="java.lang.String"/>
+    <parameter name="tourName" class="java.lang.String"/>
+    <query language="sql"><![CDATA[]]></query>
+    <variable name="tableTotalMoney" calculation="System" class="java.math.BigDecimal"/>
+    <title height="166" splitType="Stretch">
+        <element kind="line" uuid="806ce5df-1219-4876-ae0c-ca7405b1f246" x="0" y="80" width="556" height="1">
+            <property name="local_mesure_unitheight" value="pixel"/>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+        </element>
+        <element kind="textField" uuid="bb10dbe1-0a4f-4722-9953-c163b63cf979" x="170" y="113" width="216" height="20" pattern="EEEEE dd MMMMM yyyy" linkType="None" linkTarget="Self" hTextAlign="Center" style="Normal">
+            <expression><![CDATA[$P{NgayThangNamVN}]]></expression>
+        </element>
+        <element kind="image" uuid="94883631-a913-43e2-b182-ab8d77d0181e" x="0" y="0" width="65" height="60" hImageAlign="Center">
+            <expression><![CDATA[$P{logoPath}]]></expression>
+        </element>
+        <element kind="textField" uuid="3836ce65-eca3-4cad-a6de-b1818def0a2b" x="275" y="134" width="95" height="20" linkType="None" linkTarget="Self" hTextAlign="Left" style="Normal">
+            <expression><![CDATA[$P{bookingId}]]></expression>
+        </element>
+        <element kind="staticText" uuid="0b3f9342-da78-4cfa-9fc5-2301c4749678" x="215" y="134" width="68" height="20" hTextAlign="Left" style="Normal">
+            <text><![CDATA[Mã đặt tour:]]></text>
+            <box rightPadding="4" style="Normal"/>
+        </element>
+        <element kind="staticText" uuid="e622555d-198b-4ccd-a4a1-c59c53304058" x="95" y="0" width="254" height="25" fontSize="16.0" bold="true" style="Title">
+            <text><![CDATA[CÔNG TY TNHH TRAVELVN]]></text>
+            <property name="local_mesure_unitheight" value="pixel"/>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+        </element>
+        <element kind="staticText" uuid="b8cc42fd-b569-497d-834d-7e854040ad18" x="95" y="55" width="205" height="15" style="Normal">
+            <text><![CDATA[Mã số thuế: 0000000000]]></text>
+        </element>
+        <element kind="staticText" uuid="c226e44d-3bb5-4145-b0b3-903bf1d79fde" x="95" y="25" width="285" height="15" fontSize="11.0" bold="false" style="Normal">
+            <text><![CDATA[Địa chỉ: Số 298 Đường Cầu Diễn, Phường Tây Tựu, Thành phố Hà Nội.]]></text>
+        </element>
+        <element kind="staticText" uuid="b96f7183-44f8-43ad-ba60-43d8fbf50b6e" x="95" y="40" width="285" height="15" style="Normal">
+            <text><![CDATA[Điện thoại: 0000 000 000]]></text>
+        </element>
+        <element kind="staticText" uuid="4265244d-1546-484b-926b-967192efa0ed" x="170" y="93" width="216" height="20" fontSize="13.0" bold="true" hTextAlign="Center" style="Title">
+            <text><![CDATA[HÓA ĐƠN GIÁ TRỊ GIA TĂNG]]></text>
+        </element>
+        <element kind="line" uuid="52f307a8-57c6-4583-8b7e-215736c7898f" x="-1" y="165" width="556" height="1">
+            <property name="local_mesure_unitheight" value="pixel"/>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+        </element>
+        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+    </title>
+    <columnHeader>
+        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+    </columnHeader>
+    <detail>
+        <band height="157">
+            <element kind="textField" uuid="3d79a1ba-853d-43f4-ac50-a7608eb71539" x="0" y="10" width="228" height="16" style="Normal">
+                <expression><![CDATA["Họ và tên người đặt tour: " +  $P{fullName}]]></expression>
+            </element>
+            <element kind="textField" uuid="6b1a5bf2-5a19-4786-ad82-f4167942c7e5" x="327" y="10" width="228" height="16" style="Normal">
+                <expression><![CDATA["Số điện thoại: " +  $P{cPhone}]]></expression>
+            </element>
+            <element kind="textField" uuid="c4821235-da67-4f45-88e3-3491f08519f1" x="327" y="30" width="228" height="16" linkTarget="Self" style="Normal">
+                <expression><![CDATA["Email: " +  $P{cEmail}]]></expression>
+            </element>
+            <element kind="textField" uuid="eb875911-1277-40d6-8493-ad7a9a5ad50f" x="0" y="50" width="554" height="16" linkTarget="Self" style="Normal">
+                <expression><![CDATA["Địa chỉ: " +  $P{cAddress}]]></expression>
+                <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            </element>
+            <element kind="staticText" uuid="3bea69d4-144b-480f-a8a3-107de01a415d" x="0" y="30" width="285" height="15" fontSize="11.0" bold="false" style="Normal">
+                <text><![CDATA[Hình thức thanh toán: Chuyển khoản]]></text>
+            </element>
+            <element kind="component" uuid="199f91b3-afc6-41c1-9454-3896e8961f41" x="0" y="96" width="555" height="60">
+                <component kind="table">
+                    <datasetRun uuid="8854b549-52ac-4516-adf6-863334e3f442" subDataset="billDetail">
+                        <dataSourceExpression><![CDATA[$P{billData}]]></dataSourceExpression>
+                        <returnValue toVariable="tableTotalMoney" fromVariable="totalMoney"/>
+                    </datasetRun>
+                    <column kind="single" uuid="998b7605-e2ed-4813-ba2e-e3d51dc04da2" width="40">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="fda28a3c-2ea9-43b6-872a-a197b593297c" x="0" y="0" width="40" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[STT]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="4592ac27-5501-46b3-a8f0-94eae3ab6db3" x="0" y="0" width="40" height="30" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$V{REPORT_COUNT}]]></expression>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+                    </column>
+                    <column kind="single" uuid="6c075510-c21f-4cc7-82f7-be8a039b7a2a" width="171">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="4798208b-2586-43d4-987f-eac299fa3994" x="0" y="0" width="171" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[Tên hàng hóa, dịch vụ]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="1721743f-1b36-410e-84ca-9718a526e719" x="0" y="0" width="171" height="30" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$F{serviceType}]]></expression>
+                                <box leftPadding="2" style="Normal"/>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+                    </column>
+                    <column kind="single" uuid="512c5939-16be-4fff-b97e-87ece57a9420" width="49">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="658cc975-e21f-40b0-af5c-d722fc6c30ba" x="0" y="0" width="49" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[Số lượng]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="e069e7a5-df33-4143-b796-877560952be7" x="0" y="0" width="49" height="30" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$F{quant}]]></expression>
+                                <box leftPadding="2" style="Normal"/>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+                    </column>
+                    <column kind="single" uuid="a895034a-8f49-4729-af38-49fa6984bdfd" width="60">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="dc4a7821-bc5b-41be-96c3-9f06d69548a0" x="0" y="0" width="60" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[Đơn vị tính]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="fb33204f-f439-442c-8e8c-b6bbb36acbd7" x="0" y="0" width="60" height="30" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$F{unit}]]></expression>
+                                <box leftPadding="2" style="Normal"/>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+                    </column>
+                    <column kind="single" uuid="1517ec53-2903-4ee2-86ee-0e2bbcb2a603" width="110">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="ff6f3c5f-1aa5-442e-99d3-ad97ecf6a94f" x="0" y="0" width="110" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[Đơn giá]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="1678b2d9-11b5-4d54-b0c9-c257c984e40c" x="0" y="0" width="110" height="30" linkTarget="Self" hTextAlign="Right" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$F{price}]]></expression>
+                                <patternExpression><![CDATA["#,##0"]]></patternExpression>
+                                <box rightPadding="2" style="Normal"/>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+                    </column>
+                    <column kind="single" uuid="c47b64d3-acee-4312-8e35-e62bb4f9dc55" width="125">
+                        <columnHeader height="30" rowSpan="1" style="Table 1_CH">
+                            <element kind="staticText" uuid="67faeb54-aff4-416c-9452-d3f10a031c8c" x="0" y="0" width="125" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Normal">
+                                <text><![CDATA[Thành tiền]]></text>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table 1_TD">
+                            <element kind="textField" uuid="5930fdd7-84b3-48e2-9bf8-f1ae47994740" x="0" y="0" width="125" height="30" linkTarget="Self" hTextAlign="Right" vTextAlign="Middle" style="Normal">
+                                <expression><![CDATA[$F{price}.multiply(new BigDecimal( $F{quant}))]]></expression>
+                                <patternExpression><![CDATA["#,##0"]]></patternExpression>
+                                <box rightPadding="2" style="Normal"/>
+                            </element>
+                        </detailCell>
+                        <property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+                    </column>
+                </component>
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+            </element>
+            <element kind="textField" uuid="8cad668c-1e22-405d-812f-2d76a22fd0e2" x="1" y="71" width="554" height="16" linkTarget="Self" style="Normal">
+                <expression><![CDATA["Tour: " + $P{tourName}]]></expression>
+                <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            </element>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+        </band>
+    </detail>
+    <lastPageFooter height="276">
+        <element kind="staticText" uuid="76985b78-af69-4f05-b96a-da7d4623f470" x="370" y="34" width="100" height="14" bold="true" hTextAlign="Center" style="Small">
+            <text><![CDATA[(Chữ ký số)]]></text>
+        </element>
+        <element kind="staticText" uuid="a437c594-82f2-4c05-8b6a-da93cf0aaf64" x="330" y="20" width="180" height="20" bold="false" hTextAlign="Center" style="Normal">
+            <text><![CDATA[CÔNG TY TNHH TRAVELVN]]></text>
+        </element>
+    </lastPageFooter>
+    <summary height="79">
+        <element kind="textField" uuid="55f171b8-1b6a-4a92-83fb-948ef6da65e3" x="430" y="1" width="125" height="19" linkType="None" linkTarget="Self" bold="true" hTextAlign="Right" style="Normal">
+            <expression><![CDATA[$V{tableTotalMoney}]]></expression>
+            <patternExpression><![CDATA["#,##0"]]></patternExpression>
+            <box rightPadding="2" style="Normal">
+                <topPen lineWidth="0.0"/>
+                <bottomPen lineWidth="0.0"/>
+                <rightPen lineWidth="1.0"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="6028e634-54b3-4012-9c8b-b3da605583dd" x="0" y="1" width="430" height="19" hTextAlign="Center" style="Normal">
+            <text><![CDATA[Cộng tiền:]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box padding="0" style="Normal">
+                <pen lineWidth="0.15"/>
+                <topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+                <leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+                <bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+                <rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="c964c8ed-ca5f-4daf-b8cc-905632d9c365" x="0" y="20" width="180" height="18" style="Normal">
+            <text><![CDATA[Thuế giá trị gia tăng: ]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box leftPadding="13" style="Normal">
+                <topPen lineWidth="1.0"/>
+                <leftPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="1763b897-bf8e-4903-a46b-45fab7aa8dc6" x="200" y="20" width="100" height="18" bold="true" style="Normal">
+            <text><![CDATA[ %]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+            </box>
+        </element>
+        <element kind="textField" uuid="1d13edf2-6d00-48ef-a1f5-e2d4d9242d16" x="429" y="20" width="126" height="18" bold="true" hTextAlign="Right" style="Normal">
+            <expression><![CDATA[$P{vatMoney}]]></expression>
+            <patternExpression><![CDATA["#,##0"]]></patternExpression>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box rightPadding="2" style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+                <rightPen lineWidth="1.0"/>
+            </box>
+        </element>
+        <element kind="textField" uuid="5727d174-5c17-4ca2-9735-4016cc137398" x="180" y="20" width="20" height="18" linkTarget="Self" bold="true" hTextAlign="Right" style="Normal">
+            <expression><![CDATA[$P{vat}]]></expression>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="10e5fa72-441a-494d-acb1-cd14ded11285" x="300" y="20" width="130" height="18" hTextAlign="Center" style="Normal">
+            <text><![CDATA[Tiền thuế:]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="bbdcb133-73c8-40d9-93f7-116eff5e1d7b" x="0" y="38" width="431" height="18" hTextAlign="Center" style="Normal">
+            <text><![CDATA[Tổng tiền thanh toán:]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box style="Normal">
+                <topPen lineWidth="1.0"/>
+                <leftPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+            </box>
+        </element>
+        <element kind="textField" uuid="43ca7045-4770-4204-96d2-b9062337c2ea" x="430" y="38" width="125" height="18" linkTarget="Self" bold="true" hTextAlign="Right" style="Normal">
+            <expression><![CDATA[$P{finalTotalMoney}]]></expression>
+            <patternExpression><![CDATA["#,##0"]]></patternExpression>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box rightPadding="2" style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="0.0"/>
+                <rightPen lineWidth="1.0"/>
+            </box>
+        </element>
+        <element kind="staticText" uuid="6a040a0f-78b4-40df-a262-2cf46eca763b" x="0" y="56" width="120" height="18" style="Normal">
+            <text><![CDATA[Số tiền viết bằng chữ:]]></text>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box leftPadding="13" style="Normal">
+                <topPen lineWidth="1.0"/>
+                <leftPen lineWidth="1.0"/>
+                <bottomPen lineWidth="1.0"/>
+            </box>
+        </element>
+        <element kind="textField" uuid="3635f046-1bb7-44d3-9548-4f4815e766cf" x="120" y="56" width="435" height="18" bold="true" italic="true" style="Normal">
+            <expression><![CDATA[$P{stringMoney}]]></expression>
+            <property name="com.jaspersoft.studio.unit.height" value="px"/>
+            <box style="Normal">
+                <topPen lineWidth="1.0"/>
+                <bottomPen lineWidth="1.0"/>
+                <rightPen lineWidth="1.0"/>
+            </box>
+        </element>
+        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+    </summary>
+</jasperReport>
